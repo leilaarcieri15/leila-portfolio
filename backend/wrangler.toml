@@ -1,12 +1,12 @@
 name = "leila-arcieri-gallery"
 main = "worker.mjs"
-compatibility_date = "2026-05-15"
+compatibility_date = "2026-12-09"
 
 [vars]
-# Replace with your GitHub Pages origin. Do not include a repository path.
-ALLOWED_ORIGIN = "https://YOUR-GITHUB-USERNAME.github.io"
+# GitHub Pages origin (no repository path).
+ALLOWED_ORIGIN = "https://leilaarcieri15.github.io"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "leila-atelier-gallery"
-database_id = "REPLACE-WITH-DATABASE-ID"
+database_id = "b7197162-2a82-459f-885d-0194a9fd09c3"
