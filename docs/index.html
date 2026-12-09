@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3b3029">
+<meta name="description" content="Step into Leila Arcieri’s studio, an interactive collection of interior design projects and artwork.">
+<title>Leila Arcieri | The Studio</title>
+<link rel="stylesheet" href="style.css">
+<script src="portfolio.js" defer></script>
+<script src="studio.js" defer></script>
+<script src="gallery-config.js" defer></script>
+<script src="gallery.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <button class="brand" type="button" data-go="home"><span class="monogram">LA</span><span><strong>Leila Arcieri</strong><small>INTERIOR DESIGN PORTFOLIO</small></span></button>
+  <nav aria-label="Studio navigation">
+    <button class="nav-link" data-go="home">Studio</button>
+    <button class="nav-link" data-go="books">Books</button>
+    <button class="nav-link" data-go="paint">Paint</button>
+    <button class="nav-link" data-go="gallery">Gallery</button>
+  </nav>
+  <button id="sound" class="sound" type="button" aria-pressed="false" title="Toggle background music"><span aria-hidden="true">♫</span><span id="sound-label">Music off</span></button>
+</header>
+<main>
+  <section class="view active" id="home" aria-label="Welcome to the studio">
+    <div class="scene-shell home-shell">
+      <div class="scene home-scene">
+        <img class="scene-image" src="assets/studio.webp" alt="A warm, sunlit artist's desk with a cat, brass lamp, paint supplies, bookshelf and a chair.">
+        <div class="lamp-shade" aria-hidden="true"></div>
+        <button class="hotspot home-books" data-go="books" aria-label="Explore the bookshelf"><span class="hint">Explore the books</span></button>
+        <button class="hotspot cat-home cat" aria-label="Pet the cat"><span class="hint">Say hello</span></button>
+        <button class="hotspot lamp-home lamp" aria-label="Turn the lamp off" aria-pressed="true"><span class="hint">Lamp on</span></button>
+        <button class="hotspot paints-home" data-go="paint" aria-label="Open the painting activity"><span class="hint">Click to paint</span></button>
+        <button class="hotspot chair-home" data-go="books" aria-label="Sit in the chair"><span class="hint">Click to sit</span></button>
+        <div class="hello">
+          <span class="eyebrow">WELCOME TO MY STUDIO</span>
+          <h1>Leila Arcieri</h1>
+          <p>A little space for design, ideas<br> and things made by hand.</p>
+          <div class="hello-actions"><button class="linen" data-go="books">Take a seat</button><button class="glass" data-go="paint">Let's paint</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="scene-note">Make yourself at home. <span> Click the chair, art supplies, cat or lamp to explore.</span></p>
+  </section>
+  <section class="view" id="books" aria-label="Portfolio bookshelf" hidden>
+    <div class="view-title"><button class="back" data-go="home">Back to the studio</button><div><span class="eyebrow">THE PORTFOLIO</span><h1>Between the pages</h1><p>Click a book to read.</p></div><button class="back" data-go="paint">Painting corner</button></div>
+    <div class="book-layout">
+      <div class="scene book-scene">
+        <img class="scene-image" src="assets/bookshelf.webp" alt="Eight vintage books arranged from left to right in a wooden bookcase.">
+        <div class="shelf-lamp-shade" aria-hidden="true"></div>
+        <div id="spines"></div>
+        <button class="hotspot lamp-shelf lamp" aria-label="Turn the lamp off" aria-pressed="true"><span class="hint">Lamp on</span></button>
+      </div>
+      <aside class="catalog">
+        <span class="eyebrow">THE COLLECTION</span>
+        <h2>Selected work</h2>
+        <p>Eight volumes, one creative journey. Browse the bookshelf or choose a title below.</p>
+        <div id="book-index"></div>
+      </aside>
+    </div>
+  </section>
+  <section class="view" id="paint" aria-label="Painting corner" hidden>
+    <div class="view-title"><button class="back" data-go="home">Back to the studio</button><div><span class="eyebrow">A LITTLE CREATIVE BREAK</span><h1>The painting corner</h1><p>No rules. Just make something.</p></div><button class="back" data-go="books">Explore the books</button></div>
+    <div class="paint-layout">
+      <div class="scene paint-scene">
+        <img class="scene-image" src="assets/paint.webp" alt="A cat sits next to a blank easel canvas and paints.">
+        <canvas id="canvas" width="1000" height="1120" tabindex="0" aria-label="Drawing canvas. Draw with a mouse or touch; keyboard users can use arrow keys to move and Space to draw."></canvas>
+        <button class="hotspot cat-paint cat" aria-label="Pet the cat"><span class="hint">Say hello</span></button>
+      </div>
+      <aside class="tools">
+        <span class="eyebrow">ART SUPPLIES</span><h2>Make a mark.</h2>
+        <p>Choose a colour, then draw directly on the canvas.</p>
+        <div class="swatches" id="swatches" aria-label="Paint colours"></div>
+        <label class="field">Custom colour <input type="color" id="custom-color" value="#6b5140"></label>
+        <label class="field">Brush size <span id="size-label">12</span><input type="range" id="brush-size" min="2" max="64" value="12"></label>
+        <div class="tool-buttons"><button id="brush" aria-pressed="true">Brush</button><button id="eraser" aria-pressed="false">Eraser</button><button id="undo" disabled>Undo</button><button id="clear">Clear</button></div>
+        <button id="save-paint" class="solid">Save your artwork</button>
+        <button id="submit-art" class="gallery-submit">Submit to the gallery</button>
+        <p class="small">Your painting stays on this device while you explore the studio. Save a copy before refreshing.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="view" id="gallery" hidden aria-label="Visitor art gallery">
+    <div class="view-title"><button class="back" data-go="home">Back to the studio</button><div><span class="eyebrow">THE VISITOR COLLECTION</span><h1>Little works of art</h1><p>A wall of creativity, made by visitors and curated by Leila.</p></div><button class="back" data-go="paint">Make a painting</button></div>
+    <div class="gallery-wrap">
+      <div class="gallery-heading"><div><h2>From the studio</h2><p>Paint, name your work and submit it. Only approved paintings are displayed.</p></div><button class="back" id="refresh-gallery">Refresh gallery</button></div>
+      <div id="gallery-status" role="status"></div><div id="gallery-grid" class="art-grid"></div><div class="art-actions"><button id="gallery-prev" class="back" hidden>Previous</button><button id="gallery-next" class="back" hidden>More paintings</button></div>
+      <button id="moderation-toggle" class="moderation-link">Gallery administration</button>
+      <section id="moderation" hidden aria-label="Gallery administration"><h2>Curate the collection</h2><p>Review pending artwork, approve it for display or remove it.</p>
+        <form id="admin-login" hidden><label>Moderator passphrase<input id="admin-key" type="password" autocomplete="current-password" required></label><button class="linen" type="submit">Sign in</button></form>
+        <div id="admin-status" role="status"></div><div id="admin-grid" class="art-grid"></div><div class="art-actions"><button id="admin-prev" class="back" hidden>Previous</button><button id="admin-next" class="back" hidden>Next</button></div><button id="admin-logout" class="back" hidden>Sign out of gallery administration</button>
+      </section>
+    </div>
+  </section>
+</main>
+<footer><span>© <span id="year">2026</span> Leila Arcieri</span><span>Made with curiosity.</span></footer>
+<dialog id="reader" aria-labelledby="reader-title">
+  <div class="reader-top"><div><span class="eyebrow" id="volume">THE COLLECTION</span><h2 id="reader-title"></h2></div><button id="close-reader" class="close" aria-label="Close book">×</button></div>
+  <div id="reader-body"></div>
+  <div id="reader-controls" class="reader-controls">
+    <button id="prev">Previous page</button><span id="page-count" aria-live="polite"></span><button id="next">Next page</button>
+  </div>
+  <div class="reader-actions"><a id="pdf-link" target="_blank" rel="noopener" hidden>Open original PDF</a><button id="zoom">Enlarge page</button><button id="close-bottom">Return to bookshelf</button></div>
+</dialog>
+<dialog id="submission" aria-labelledby="submit-title"><div class="reader-top"><div><span class="eyebrow">SHARE YOUR CREATION</span><h2 id="submit-title">Name your artwork</h2></div><button id="close-submission" class="close" aria-label="Close submission">×</button></div>
+<form id="submit-form" class="submission-form"><img id="submit-preview" alt="Preview of your painting"><label>Artwork title<input id="art-title" maxlength="80" required placeholder="e.g. A quiet afternoon"></label><label>Display name (optional)<input id="art-name" maxlength="40" placeholder="First name or nickname"></label><label class="consent"><input id="art-consent" type="checkbox" required> I created this artwork and agree that Leila may display it and my chosen display name in the gallery after review.</label><button class="linen" type="submit" id="send-art">Submit for approval</button><p id="submit-status" role="status"></p></form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
