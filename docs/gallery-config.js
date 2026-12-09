@@ -1,2 +1,2 @@
-// After deploying the backend, paste its HTTPS workers.dev URL here.
-window.GALLERY_CONFIG = { apiBase: "", mode: "portable" };
+// Gallery API hosted on Cloudflare Workers.
+window.GALLERY_CONFIG = { apiBase: "https://leila-arcieri-gallery.leilaarcieri15.workers.dev", mode: "portable" };
